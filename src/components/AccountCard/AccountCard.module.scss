@@ -1,0 +1,22 @@
+.card {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.name {
+  font-size: var(--font-size-md);
+}
+
+.type {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.balance {
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
