@@ -1,7 +1,8 @@
 import { useCallback } from 'react'
-import { getAccounts } from '../../api/endpoints'
+import { getAccounts, getTransactions } from '../../api/endpoints'
 import type { Account } from '../../api/types'
 import { AccountCard } from '../../components/AccountCard/AccountCard'
+import { TransactionList } from '../../components/TransactionList/TransactionList'
 import { useApi } from '../../hooks/useApi'
 import { consentToken } from '../../mocks/data'
 import { formatMoney } from '../../utils/formatMoney'
@@ -12,7 +13,13 @@ const getTotal = (accounts: Account[]) =>
 
 export function OverviewPage() {
   const loadAccounts = useCallback((signal: AbortSignal) => getAccounts(consentToken, signal), [])
+  const loadTransactions = useCallback(
+    (signal: AbortSignal) => getTransactions('current-account', consentToken, { limit: '5' }, signal),
+    [],
+  )
+  
   const { data: accounts, error, isLoading } = useApi(loadAccounts)
+  const transactions = useApi(loadTransactions)
 
   return (
     <section>
@@ -30,6 +37,11 @@ export function OverviewPage() {
           </div>
         </>
       )}
+
+      <h2 className={styles.heading}>Recent activity: Everyday</h2>
+      {transactions.isLoading && <p>Loading transactions...</p>}
+      {transactions.error && <p>Sorry, we couldn't load your transactions.</p>}
+      {transactions.data && <TransactionList transactions={transactions.data} />}
     </section>
   )
 }

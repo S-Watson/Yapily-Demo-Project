@@ -10,6 +10,7 @@ export const useApi = <T>(load: (signal: AbortSignal) => Promise<T>) => {
     
     const loadData = async () => {
       setIsLoading(true)
+      setData(null)
       setError(null)
 
       try {
