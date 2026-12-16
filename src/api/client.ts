@@ -5,7 +5,7 @@ interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
   query?: Record<string, string>,
   body?: unknown,
-  consentToken?: string,
+  consentToken?: string | null,
   signal?: AbortSignal
 }
 

@@ -3,8 +3,8 @@ import { getAccounts, getTransactions } from '../../api/endpoints'
 import type { Account } from '../../api/types'
 import { AccountCard } from '../../components/AccountCard/AccountCard'
 import { TransactionList } from '../../components/TransactionList/TransactionList'
-import { useApi } from '../../hooks/useApi'
-import { consentToken } from '../../mocks/data'
+import { useApi } from '../../hooks/useApi/useApi'
+import { useConsent } from '../../hooks/useConsent/useConsent'
 import { formatMoney } from '../../utils/formatMoney'
 import styles from './OverviewPage.module.scss'
 
@@ -12,12 +12,14 @@ const getTotal = (accounts: Account[]) =>
   accounts.reduce((total, account) => total + account.balance, 0)
 
 export function OverviewPage() {
-  const loadAccounts = useCallback((signal: AbortSignal) => getAccounts(consentToken, signal), [])
+  const { consentToken } = useConsent()
+
+  const loadAccounts = useCallback((signal: AbortSignal) => getAccounts(consentToken, signal), [consentToken])
   const loadTransactions = useCallback(
     (signal: AbortSignal) => getTransactions('current-account', consentToken, { limit: '5' }, signal),
-    [],
+    [consentToken],
   )
-  
+
   const { data: accounts, error, isLoading } = useApi(loadAccounts)
   const transactions = useApi(loadTransactions)
 

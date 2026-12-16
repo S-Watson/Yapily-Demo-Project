@@ -1,19 +1,20 @@
 import { useCallback, useState } from 'react'
 import { getAccounts, getTransactions } from '../../api/endpoints'
 import { TransactionList } from '../../components/TransactionList/TransactionList'
-import { useApi } from '../../hooks/useApi'
-import { consentToken } from '../../mocks/data'
+import { useApi } from '../../hooks/useApi/useApi'
+import { useConsent } from '../../hooks/useConsent/useConsent'
 import styles from './TransactionsPage.module.scss'
 
 export function TransactionsPage() {
+  const { consentToken } = useConsent()
   const [accountId, setAccountId] = useState('current-account')
   const [search, setSearch] = useState('')
   const [direction, setDirection] = useState('all')
 
-  const loadAccounts = useCallback((signal: AbortSignal) => getAccounts(consentToken, signal), [])
+  const loadAccounts = useCallback((signal: AbortSignal) => getAccounts(consentToken, signal), [consentToken])
   const loadTransactions = useCallback(
     (signal: AbortSignal) => getTransactions(accountId, consentToken, {}, signal),
-    [accountId],
+    [accountId, consentToken],
   )
 
   const accounts = useApi(loadAccounts)
