@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { getAccounts, getTransactions } from '../../api/endpoints'
 import type { Account } from '../../api/types'
 import { AccountCard } from '../../components/AccountCard/AccountCard'
+import { ErrorMessage } from '../../components/ErrorMessage/ErrorMessage'
 import { TransactionList } from '../../components/TransactionList/TransactionList'
 import { useApi } from '../../hooks/useApi/useApi'
 import { useConsent } from '../../hooks/useConsent/useConsent'
@@ -20,7 +21,7 @@ export function OverviewPage() {
     [consentToken],
   )
 
-  const { data: accounts, error, isLoading } = useApi(loadAccounts)
+  const { data: accounts, error, isLoading, retry } = useApi(loadAccounts)
   const transactions = useApi(loadTransactions)
 
   return (
@@ -28,7 +29,7 @@ export function OverviewPage() {
       <h1 data-testid="overview-header">Overview</h1>
 
       {isLoading && <p>Loading accounts...</p>}
-      {error && <p>Sorry, we couldn't load your accounts.</p>}
+      {error && <ErrorMessage error={error} name="accounts" onRetry={retry} />}
       {accounts && (
         <>
           <p className={styles.total}>Total balance: {formatMoney(getTotal(accounts), 'GBP')}</p>
@@ -42,7 +43,9 @@ export function OverviewPage() {
 
       <h2 className={styles.heading}>Recent activity: Everyday</h2>
       {transactions.isLoading && <p>Loading transactions...</p>}
-      {transactions.error && <p>Sorry, we couldn't load your transactions.</p>}
+      {transactions.error && !error && (
+        <ErrorMessage error={transactions.error} name="transactions" onRetry={transactions.retry} />
+      )}
       {transactions.data && <TransactionList transactions={transactions.data} />}
     </section>
   )

@@ -31,7 +31,6 @@ describe('AppLayout', () => {
   it.each([
     ['Overview', '/'],
     ['Transactions', '/transactions'],
-    ['Insights', '/insights'],
   ])('links %s to %s and marks it as current', (label, path) => {
     renderLayoutAt(path)
 

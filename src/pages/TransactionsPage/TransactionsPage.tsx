@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { getAccounts, getTransactions } from '../../api/endpoints'
+import { ErrorMessage } from '../../components/ErrorMessage/ErrorMessage'
 import { TransactionList } from '../../components/TransactionList/TransactionList'
 import { useApi } from '../../hooks/useApi/useApi'
 import { useConsent } from '../../hooks/useConsent/useConsent'
@@ -59,7 +60,9 @@ export function TransactionsPage() {
       </div>
 
       {transactions.isLoading && <p>Loading transactions...</p>}
-      {transactions.error && <p>Sorry, we couldn't load your transactions.</p>}
+      {transactions.error && (
+        <ErrorMessage error={transactions.error} name="transactions" onRetry={transactions.retry} />
+      )}
       {matches?.length === 0 && <p>No transactions match your filters.</p>}
       {matches && matches.length > 0 && <TransactionList transactions={matches} />}
     </section>

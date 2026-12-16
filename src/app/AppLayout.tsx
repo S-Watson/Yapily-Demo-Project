@@ -4,7 +4,6 @@ import styles from './AppLayout.module.scss'
 const NAV_ITEMS = [
   { to: '/', label: 'Overview' },
   { to: '/transactions', label: 'Transactions' },
-  { to: '/insights', label: 'Insights' },
 ]
 
 export function AppLayout() {

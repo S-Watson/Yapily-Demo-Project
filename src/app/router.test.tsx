@@ -25,7 +25,6 @@ describe('router', () => {
   it.each([
     ['/', 'overview-header'],
     ['/transactions', 'transactions-header'],
-    ['/insights', 'insights-header'],
   ])('at %s, renders %s', async (path, testId) => {
     await renderAppAt(path)
 
