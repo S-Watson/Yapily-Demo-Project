@@ -30,14 +30,6 @@ export type Transaction = {
   description: string
 }
 
-export type Balance = {
-  type: string,
-  balanceAmount: { 
-    amount: number,
-    currency: string
-  }
-}
-
 export type Consent = {
   id: string,
   institutionId: string,

@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw/http'
-import { accounts, balances, consentToken, institutions, transactions } from './data'
+import { accounts, consentToken, institutions, transactions } from './data'
 
 const success = (data: unknown) => HttpResponse.json({ meta: { tracingId: 'demo' }, data })
 
@@ -14,12 +14,6 @@ export const handlers = [
     if (!hasConsent(request)) return unauthorised()
 
     return success(accounts)
-  }),
-
-  http.get<{ id: string }>('/api/accounts/:id/balances', ({ request, params }) => {
-    if (!hasConsent(request)) return unauthorised()
-
-    return success(balances[params.id])
   }),
 
   http.get<{ id: string }>('/api/accounts/:id/transactions', ({ request, params }) => {

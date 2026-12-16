@@ -1,4 +1,4 @@
-import type { Account, Balance, Institution, Transaction } from '../api/types'
+import type { Account, Institution, Transaction } from '../api/types'
 
 export const consentToken = 'demo-consent-token'
 
@@ -52,17 +52,6 @@ export const accounts: Account[] = [
     ],
   },
 ]
-
-// Keyed by account id
-export const balances: Record<string, Balance[]> = {
-  'current-account': [
-    { type: 'INTERIM_AVAILABLE', balanceAmount: { amount: 1799.31, currency: 'GBP' } },
-    { type: 'INTERIM_BOOKED', balanceAmount: { amount: 1842.36, currency: 'GBP' } },
-  ],
-  'savings-account': [
-    { type: 'INTERIM_AVAILABLE', balanceAmount: { amount: 6400, currency: 'GBP' } },
-  ],
-}
 
 // Keyed by account id, newest first
 export const transactions: Record<string, Transaction[]> = {

@@ -1,5 +1,5 @@
 import { request } from './client'
-import type { Account, Balance, Consent, Institution, Transaction } from './types'
+import type { Account, Consent, Institution, Transaction } from './types'
 
 export const getInstitutions = (signal?: AbortSignal) => 
   request<Institution[]>('/institutions', { signal })
@@ -15,9 +15,6 @@ export const createAccountAuthRequest = (institutionId: string, callback: string
 
 export const getConsent = (consentId: string, signal?: AbortSignal) => 
   request<Consent>(`/consents/${consentId}`, { signal })
-
-export const getBalances = (accountId: string, consentToken: string | null, signal?: AbortSignal) => 
-  request<Balance[]>(`/accounts/${accountId}/balances`, { consentToken, signal })
 
 export const getTransactions = (accountId: string, consentToken: string | null, query?: Record<string, string>, signal?: AbortSignal) => 
   request<Transaction[]>(`/accounts/${accountId}/transactions`, { consentToken, query, signal })
